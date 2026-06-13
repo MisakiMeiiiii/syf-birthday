@@ -1,9 +1,34 @@
 <!DOCTYPE html>
-<meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no">
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#000;display:flex;align-items:center;justify-content:center;height:100dvh;overflow:hidden}
-video{width:100%;max-height:100dvh;object-fit:contain}
+video{width:100%;max-height:100dvh;object-fit:contain;display:block}
+#play-btn{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:80px;height:80px;background:rgba(255,255,255,.9);border-radius:50%;
+  border:none;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;
+  font-size:40px;color:#000;-webkit-tap-highlight-color:transparent
+}
+#play-btn::after{content:'';width:0;height:0;border-left:30px solid #000;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:6px}
 </style>
-<video src="https://github.com/MisakiMeiiiii/syf-birthday/releases/download/v1.0/video.mp4" muted autoplay playsinline webkit-playsinline loop x5-video-player-type="h5"></video>
-<script>document.querySelector('video').play()</script>
+</head>
+<body>
+<video id="v" src="https://github.com/MisakiMeiiiii/syf-birthday/releases/download/v1.0/video.mp4" muted playsinline webkit-playsinline loop x5-video-player-type="h5"></video>
+<button id="play-btn"></button>
+<script>
+var v=document.getElementById('v'),b=document.getElementById('play-btn');
+function play(){
+  v.muted=true;v.play().then(function(){b.style.display='none'}).catch(function(){});
+  v.muted=true;v.play();
+}
+v.addEventListener('loadedmetadata',function(){play()});
+v.addEventListener('click',function(){if(v.paused)play()});
+b.addEventListener('click',function(e){e.stopPropagation();play()});
+setTimeout(function(){if(v.paused)play()},1000);
+</script>
+</body>
+</html>
